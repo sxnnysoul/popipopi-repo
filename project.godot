@@ -19,6 +19,11 @@ run/main_scene="uid://bx67lfvoqqwj8"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://Assets/icon.svg"
 
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
 [input]
 
 up={

@@ -1,10 +1,19 @@
 [gd_scene format=3 uid="uid://bx67lfvoqqwj8"]
 
 [ext_resource type="PackedScene" uid="uid://2e6jhc05fami" path="res://Scenes/Player.tscn" id="1_5cjrv"]
+[ext_resource type="Texture2D" uid="uid://dbd7fhrcs2wn1" path="res://Assets/starry-space-night-blue-sky-seamless-pattern.jpg" id="1_gjpho"]
 [ext_resource type="PackedScene" uid="uid://dgp70qg7otb5l" path="res://Scenes/Enemy.tscn" id="2_j0p05"]
 [ext_resource type="Script" uid="uid://xg254kd412ne" path="res://Scripts/spawner.gd" id="3_5nsto"]
 
 [node name="World" type="Node2D" unique_id=1086434462]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1163462888]
+offset_left = -556.0
+offset_top = -368.0
+offset_right = 1738.0
+offset_bottom = 1018.0
+texture = ExtResource("1_gjpho")
+stretch_mode = 1
 
 [node name="Player" parent="." unique_id=905698534 instance=ExtResource("1_5cjrv")]
 position = Vector2(304, 164)

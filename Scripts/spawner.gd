@@ -6,8 +6,8 @@ extends Node2D
 
 func _on_timer_timeout() -> void:
 	var enemy = EnemyScene.instantiate()
-	enemy.global_position = Vector2(randi_range(0, 1200), randi_range(0, 1200))
+	enemy.global_position = Vector2(randi_range(0, 1900), randi_range(0, 1200))
 	while enemy.global_position.distance_to(Player.global_position) < 300:
-		enemy.global_position = Vector2(randi_range(0, 1200), randi_range(0, 1200))
+		enemy.global_position = Vector2(randi_range(0, 1900), randi_range(0, 1200))
 	add_sibling(enemy)
 	

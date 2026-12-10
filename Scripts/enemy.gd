@@ -1,33 +1,37 @@
 extends CharacterBody2D
 
 @export var speed: float = 100.0
-var degrees = -300
+var swing_speed: float = -300.0
+@onready var Player = $"../Player"
+@onready var Hammer = $"Hammer"
+var hammer_distance: float = 80
 
 func _init() -> void:
 	add_to_group("enemy")
 
-func _process(_delta):
-	if $"../Player":
-		var direction = ($"../Player".position - position).normalized()
+func _physics_process(delta: float) -> void:
+	if Player:
+		$CollisionShape2D.look_at(Player.global_position)
+		$Sprite2D.look_at(Player.global_position)
+		
+		var direction = (Player.global_position - position).normalized()
 		velocity = direction * speed
 		move_and_slide()
-	if $"../Player":
-		var direction = ($"../Player".position - position).normalized()
-		$"Hammer".position = direction * speed
-		if $"Hammer".position - position > Vector2(40, 40).normalized():
-			$"Hammer".position = $"Hammer".position
-		if $"Hammer".global_position.x - global_position.x > 0:
-			$"Hammer".flip_h = true
+		
+		Hammer.position = direction * hammer_distance
+		
+		if Hammer.global_position.x - global_position.x > 0:
+			Hammer.flip_h = true
 		else:
-			$"Hammer".flip_h = false
+			Hammer.flip_h = false
 	
 	# Hammer animation
 	
-	$Hammer.global_rotation_degrees += degrees * _delta
-	if $Hammer.global_rotation_degrees < -50:
-		degrees = 300
-	elif $Hammer.global_rotation_degrees > 50:
-		degrees = -300
+	Hammer.global_rotation_degrees += swing_speed * delta
+	if Hammer.rotation_degrees < -50:
+		swing_speed = 300
+	elif Hammer.rotation_degrees > 50:
+		swing_speed = -300
 
 
 

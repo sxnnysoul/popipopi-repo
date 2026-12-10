@@ -1,7 +1,13 @@
-[gd_scene load_steps=7 format=3 uid="uid://dgp70qg7otb5l"]
+[gd_scene format=3 uid="uid://dgp70qg7otb5l"]
 
 [ext_resource type="Script" uid="uid://bqqvkqalj1d72" path="res://Scripts/enemy.gd" id="1_m1htj"]
 [ext_resource type="Texture2D" uid="uid://bct1vvxpit37k" path="res://Assets/62953-hammer-icon.png" id="2_wovta"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wovta"]
+size = Vector2(58.7282, 23.9837)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m1htj"]
+size = Vector2(100, 100)
 
 [sub_resource type="Curve" id="Curve_7fd37"]
 _data = [Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -11,35 +17,28 @@ point_count = 1
 width = 100
 curve = SubResource("Curve_7fd37")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_m1htj"]
-size = Vector2(100, 100)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wovta"]
-size = Vector2(58.7282, 23.9837)
-
-[node name="Enemy" type="CharacterBody2D"]
+[node name="Enemy" type="CharacterBody2D" unique_id=1914298630]
 script = ExtResource("1_m1htj")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(1, 100)
-texture = SubResource("CurveTexture_7fd37")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_m1htj")
-
-[node name="Hammer" type="Sprite2D" parent="."]
-position = Vector2(-89, -15)
+[node name="Hammer" type="Sprite2D" parent="." unique_id=2061093374]
+position = Vector2(-50, 0)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("2_wovta")
 
-[node name="Area2D" type="Area2D" parent="Hammer"]
+[node name="Area2D" type="Area2D" parent="Hammer" unique_id=416736123]
 position = Vector2(890, 150)
 scale = Vector2(10, 10)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hammer/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hammer/Area2D" unique_id=1630008865]
 position = Vector2(-112.336, -43.1283)
 rotation = 2.39285
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_wovta")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1834751955]
+shape = SubResource("RectangleShape2D_m1htj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=617341518]
+scale = Vector2(1, 100)
+texture = SubResource("CurveTexture_7fd37")
 
 [connection signal="body_entered" from="Hammer/Area2D" to="." method="_on_area_2d_body_entered"]
